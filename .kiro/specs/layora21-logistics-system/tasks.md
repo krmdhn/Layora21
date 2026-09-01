@@ -10,7 +10,7 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
 
 ## Tasks
 
-- [~] 1. Setup struktur proyek dan konfigurasi dasar
+- [x] 1. Setup struktur proyek dan konfigurasi dasar
   - Buat struktur direktori: `frontend/` (Vite React app) dan `backend/` (PHP Native)
   - Inisialisasi proyek React dengan Vite: `npm create vite@latest frontend -- --template react`
   - Install dependensi frontend: `recharts`, `react-router-dom`, `axios` (atau gunakan Fetch API bawaan)
@@ -105,13 +105,13 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Kembalikan HTTP 200 dengan pesan berhasil
     - _Requirements: 9.2_
 
-- [~] 5. Checkpoint — Backend fondasi selesai
+- [x] 5. Checkpoint — Backend fondasi selesai
   - Pastikan semua helper dan middleware dapat di-require tanpa error PHP
   - Pastikan koneksi PDO berhasil ke database `layora21`
   - Pastikan endpoint login mengembalikan JSON yang benar
   - Pastikan semua unit test PHP lulus. Tanyakan kepada pengguna jika ada pertanyaan.
 
-- [ ] 6. Implementasi React base layout, routing, dan auth context
+- [x] 6. Implementasi React base layout, routing, dan auth context
   - [x] 6.1 Buat `src/hooks/useAuth.js`
     - Implementasi hook yang mengembalikan `{ user, loading, login, logout }`
     - `user`: objek `{ id, username, nama, role }` atau `null`
@@ -135,13 +135,13 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Export fungsi helper: `apiGet(url)`, `apiPost(url, data)`, `apiPut(url, data)`, `apiDelete(url)`
     - _Requirements: 9.4, 9.5, 12.1_
 
-  - [-] 6.4 Buat komponen layout: `AppLayout.jsx`, `Sidebar.jsx`, `Header.jsx`
+  - [x] 6.4 Buat komponen layout: `AppLayout.jsx`, `Sidebar.jsx`, `Header.jsx`
     - `AppLayout.jsx`: wrapper dengan sidebar 250px + header 64px + area konten utama
     - `Sidebar.jsx`: tampilkan branding "layora21 / ruang kerja logistik", menu navigasi berdasarkan role (sembunyikan "Kelola Admin" untuk role admin), sorot item aktif via `useLocation()`
     - `Header.jsx`: tampilkan nama dan role user yang login, tombol toggle dark mode, tombol logout
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 8.1, 8.2_
 
-  - [-] 6.5 Buat shared UI components: `SummaryCard.jsx`, `DataTable.jsx`, `Modal.jsx`, `Toast.jsx`, `ConfirmDialog.jsx`, `LoadingSpinner.jsx`, `EmptyState.jsx`
+  - [x] 6.5 Buat shared UI components: `SummaryCard.jsx`, `DataTable.jsx`, `Modal.jsx`, `Toast.jsx`, `ConfirmDialog.jsx`, `LoadingSpinner.jsx`, `EmptyState.jsx`
     - `SummaryCard`: props `title`, `value`, `icon`, `color`
     - `DataTable`: props `columns`, `data`, `loading`, `emptyMessage`; tampilkan `LoadingSpinner` saat loading
     - `Modal`: props `isOpen`, `onClose`, `title`, `children`; animasi slide-in
@@ -149,21 +149,21 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - `ConfirmDialog`: props `isOpen`, `onConfirm`, `onCancel`, `message`
     - _Requirements: 10.7, 10.8, 10.9, 10.10_
 
-  - [-] 6.6 Buat `src/utils/stockStatus.js` dan `src/utils/formatDate.js`
+  - [x] 6.6 Buat `src/utils/stockStatus.js` dan `src/utils/formatDate.js`
     - `getStockStatus(stok)`: kembalikan `{ label, color }` — "Aman"/green (≥10), "Hampir Habis"/yellow (1–9), "Habis"/red (0)
     - `formatDate(dateString)`: konversi `YYYY-MM-DD` → `DD/MM/YYYY`
     - `formatDatetime(dateString)`: konversi ISO string → `DD/MM/YYYY HH:mm`
     - _Requirements: 6.4_
 
-  - [~] 6.7 Setup routing React Router dan ProtectedRoute di `App.jsx`
+  - [x] 6.7 Setup routing React Router dan ProtectedRoute di `App.jsx`
     - Definisikan semua route: `/login`, `/dashboard`, `/items`, `/incoming`, `/outgoing`, `/stock-monitoring`, `/reports`, `/admins`
     - `ProtectedRoute`: cek `useAuth().user`, redirect ke `/login` jika null dan loading selesai
     - `SuperadminRoute`: cek `user.role === 'superadmin'`, redirect ke `/dashboard` jika tidak
     - Buat `backend/api/auth/check.php` (endpoint ringan yang mengembalikan data sesi aktif atau 401)
     - _Requirements: 1.1, 1.7, 8.1, 8.2_
 
-- [ ] 7. Implementasi halaman Login
-  - [~] 7.1 Buat `src/pages/Login.jsx`
+- [x] 7. Implementasi halaman Login
+  - [x] 7.1 Buat `src/pages/Login.jsx`
     - Form dengan field `username` dan `password`
     - Submit memanggil `useAuth().login()` via `POST /api/auth/login.php`
     - Tampilkan pesan error dari backend jika login gagal (inline di form)
@@ -173,8 +173,8 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - _Requirements: 1.1, 1.3, 1.4, 1.5, 1.7_
 
 
-- [ ] 8. Implementasi modul Data Barang (backend + frontend)
-  - [~] 8.1 Buat endpoint PHP untuk Data Barang
+- [x] 8. Implementasi modul Data Barang (backend + frontend)
+  - [x] 8.1 Buat endpoint PHP untuk Data Barang
     - Buat `backend/api/barang/list.php` — `GET /api/barang`: query JOIN barang + supplier, kembalikan JSON
     - Buat `backend/api/barang/create.php` — `POST /api/barang`: validasi field wajib, cek duplikat kode (HTTP 409), cek supplier ada (HTTP 404), INSERT, kembalikan HTTP 201
     - Buat `backend/api/barang/update.php` — `PUT /api/barang/{id}`: validasi, cek ID ada (HTTP 404), UPDATE, kembalikan HTTP 200
@@ -182,7 +182,7 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Semua endpoint: require `auth.php`, gunakan prepared statement, set CORS headers
     - _Requirements: 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11_
 
-  - [~] 8.2 Buat `src/pages/Items.jsx`
+  - [x] 8.2 Buat `src/pages/Items.jsx`
     - Fetch data dari `GET /api/barang`, tampilkan di `DataTable` dengan kolom: kode_barang, nama_barang, kategori, satuan, stok, harga, nama Supplier
     - Tambah tombol "Tambah Barang" yang membuka `Modal` dengan form
     - Tambah tombol Edit per baris yang membuka `Modal` dengan form terisi
@@ -192,8 +192,8 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Refresh data tabel otomatis setelah tambah/edit/hapus berhasil
     - _Requirements: 3.1, 3.12, 3.13, 10.9, 10.10_
 
-- [ ] 9. Implementasi modul Supplier (backend + frontend)
-  - [~] 9.1 Buat endpoint PHP untuk Supplier
+- [x] 9. Implementasi modul Supplier (backend + frontend)
+  - [x] 9.1 Buat endpoint PHP untuk Supplier
     - Buat `backend/api/supplier/list.php` — `GET /api/supplier`: query semua supplier, kembalikan JSON
     - Buat `backend/api/supplier/create.php` — `POST /api/supplier`: validasi `nama_supplier` (wajib, ≤100 karakter), INSERT, kembalikan HTTP 201
     - Buat `backend/api/supplier/update.php` — `PUT /api/supplier/{id}`: validasi, cek ID ada, UPDATE, kembalikan HTTP 200
@@ -201,19 +201,19 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Semua endpoint: require `auth.php`, prepared statement, CORS headers
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7_
 
-  - [~] 9.2 Integrasikan komponen Kelola Supplier di frontend
+  - [x] 9.2 Integrasikan komponen Kelola Supplier di frontend
     - Buat halaman atau komponen yang dapat diakses oleh semua Staff_Gudang
     - Tampilkan tabel supplier, form tambah/edit dalam Modal, konfirmasi hapus
     - _Requirements: 11.8_
 
-- [ ] 10. Implementasi modul Barang Masuk (backend + frontend)
-  - [~] 10.1 Buat endpoint PHP untuk Barang Masuk
+- [x] 10. Implementasi modul Barang Masuk (backend + frontend)
+  - [x] 10.1 Buat endpoint PHP untuk Barang Masuk
     - Buat `backend/api/barang-masuk/list.php` — `GET /api/barang-masuk`: query JOIN barang_masuk + barang + supplier, urutkan berdasarkan tanggal terbaru, kembalikan JSON
     - Buat `backend/api/barang-masuk/create.php` — `POST /api/barang-masuk`: validasi field wajib, validasi jumlah (1–999999), cek barang + supplier ada, jalankan **transaksi atomik** (BEGIN → INSERT → UPDATE stok → COMMIT, atau ROLLBACK)
     - Buat `backend/api/barang-masuk/delete.php` — `DELETE /api/barang-masuk/{id}`: cek id_masuk ada, cek penghapusan tidak menyebabkan stok negatif (HTTP 422), jalankan transaksi atomik (BEGIN → DELETE → UPDATE stok - jumlah → COMMIT)
     - _Requirements: 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9_
 
-  - [~] 10.2 Buat `src/pages/Incoming.jsx`
+  - [x] 10.2 Buat `src/pages/Incoming.jsx`
     - Fetch data dari `GET /api/barang-masuk`, tampilkan di `DataTable` dengan kolom: tanggal, kode_barang, nama_barang, nama_supplier, jumlah, keterangan
     - Tombol "Tambah Barang Masuk" membuka `Modal` dengan form
     - Form berisi dropdown pilih Barang (dari `/api/barang`) dan dropdown pilih Supplier (dari `/api/supplier`)
@@ -222,20 +222,20 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - _Requirements: 4.1, 4.10, 4.11_
 
 
-- [~] 11. Checkpoint — Modul transaksi masuk selesai
+- [x] 11. Checkpoint — Modul transaksi masuk selesai
   - Pastikan stok barang bertambah setelah POST Barang Masuk berhasil
   - Pastikan rollback bekerja jika terjadi error di tengah transaksi
   - Pastikan DELETE Barang Masuk ditolak jika akan menyebabkan stok negatif
   - Pastikan semua test lulus. Tanyakan kepada pengguna jika ada pertanyaan.
 
-- [ ] 12. Implementasi modul Barang Keluar (backend + frontend)
-  - [~] 12.1 Buat endpoint PHP untuk Barang Keluar
+- [x] 12. Implementasi modul Barang Keluar (backend + frontend)
+  - [x] 12.1 Buat endpoint PHP untuk Barang Keluar
     - Buat `backend/api/barang-keluar/list.php` — `GET /api/barang-keluar`: query JOIN barang_keluar + barang, kembalikan JSON
     - Buat `backend/api/barang-keluar/create.php` — `POST /api/barang-keluar`: validasi field wajib + jumlah (1–999999) + tujuan (≤255) + keterangan (≤500), jalankan transaksi atomik dengan **`SELECT stok FROM barang WHERE id_barang = ? FOR UPDATE`**, cek stok mencukupi (HTTP 422 jika tidak), INSERT barang_keluar, UPDATE stok - jumlah, COMMIT
     - Buat `backend/api/barang-keluar/delete.php` — `DELETE /api/barang-keluar/{id}`: cek id_keluar ada (HTTP 404), jalankan transaksi atomik (DELETE + UPDATE stok + jumlah), kembalikan HTTP 200
     - _Requirements: 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 12.8_
 
-  - [~] 12.2 Buat `src/pages/Outgoing.jsx`
+  - [x] 12.2 Buat `src/pages/Outgoing.jsx`
     - Fetch data dari `GET /api/barang-keluar`, tampilkan di `DataTable` dengan kolom: tanggal, kode_barang, nama_barang, jumlah, tujuan, keterangan
     - Tombol "Tambah Barang Keluar" membuka `Modal` dengan form
     - Form berisi dropdown pilih Barang yang menampilkan nilai stok saat ini
@@ -243,14 +243,14 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Tampilkan pesan error stok tidak mencukupi dari backend di form
     - _Requirements: 5.1, 5.10, 5.11_
 
-- [ ] 13. Implementasi halaman Dashboard
-  - [~] 13.1 Buat endpoint PHP untuk Dashboard
+- [x] 13. Implementasi halaman Dashboard
+  - [x] 13.1 Buat endpoint PHP untuk Dashboard
     - Buat `backend/api/dashboard/summary.php` — `GET /api/dashboard/summary`: query `total_sku` (COUNT barang), `masuk_hari_ini` (SUM barang_masuk.jumlah WHERE tanggal = CURDATE()), `keluar_hari_ini` (SUM barang_keluar.jumlah WHERE tanggal = CURDATE()), `stok_menipis` (COUNT barang WHERE stok < 10), kembalikan JSON dalam ≤3 detik
     - Buat `backend/api/dashboard/chart.php` — `GET /api/dashboard/chart`: query agregat transaksi per hari untuk 7 hari terakhir (dari 6 hari lalu hingga hari ini), kembalikan array `{ tanggal, masuk, keluar }` sebanyak 7 item
     - Require `auth.php` pada kedua endpoint
     - _Requirements: 2.2, 2.5_
 
-  - [~] 13.2 Buat `src/pages/Dashboard.jsx`
+  - [x] 13.2 Buat `src/pages/Dashboard.jsx`
     - Fetch dari `GET /api/dashboard/summary` dan `GET /api/dashboard/chart` secara paralel
     - Tampilkan 4 kartu `SummaryCard`: total jenis barang, barang masuk hari ini, barang keluar hari ini, jumlah stok di bawah 10
     - Tampilkan grafik batang Recharts dari data chart (sumbu-X: tanggal, sumbu-Y: jumlah unit, dua Bar: masuk dan keluar)
@@ -260,13 +260,13 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Jika chart error: tampilkan area kosong + pesan "Gagal memuat data grafik."
     - _Requirements: 2.1, 2.3, 2.4, 2.6, 2.7, 2.8_
 
-- [ ] 14. Implementasi halaman Monitoring Stok
-  - [~] 14.1 Buat endpoint PHP untuk Monitoring Stok
+- [x] 14. Implementasi halaman Monitoring Stok
+  - [x] 14.1 Buat endpoint PHP untuk Monitoring Stok
     - Buat `backend/api/monitoring-stok/list.php` — `GET /api/monitoring-stok`: query semua barang (id, kode, nama, kategori, satuan, stok), kembalikan JSON dalam ≤3 detik
     - Require `auth.php`
     - _Requirements: 6.2_
 
-  - [~] 14.2 Buat `src/pages/StockMonitoring.jsx`
+  - [x] 14.2 Buat `src/pages/StockMonitoring.jsx`
     - Fetch dari `GET /api/monitoring-stok`
     - Gunakan `getStockStatus()` untuk menghitung label dan warna setiap baris
     - Tampilkan tabel dengan kolom: kode_barang, nama_barang, kategori, satuan, stok, status stok (badge berwarna)
@@ -278,14 +278,14 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Jika API error: tampilkan "Gagal memuat data stok."
     - _Requirements: 6.1, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9_
 
-- [ ] 15. Implementasi halaman Laporan Logistik
-  - [~] 15.1 Buat endpoint PHP untuk Laporan
+- [x] 15. Implementasi halaman Laporan Logistik
+  - [x] 15.1 Buat endpoint PHP untuk Laporan
     - Buat `backend/api/laporan/summary.php` — `GET /api/laporan`: terima query params `tanggal_mulai`, `tanggal_selesai`, `jenis`; query SUM barang_masuk.jumlah dan barang_keluar.jumlah per barang dalam rentang tanggal inklusif; kembalikan JSON dengan array summary + periode
     - Buat `backend/api/laporan/export-csv.php` — `GET /api/laporan/export-csv`: query sama dengan summary, panggil `generateCsv()` dengan kolom nama_barang, total_masuk, total_keluar; set `Content-Disposition: attachment; filename="laporan-logistik-YYYY-MM-DD.csv"`
     - Require `auth.php` pada kedua endpoint
     - _Requirements: 7.3, 7.5_
 
-  - [~] 15.2 Buat `src/pages/Reports.jsx`
+  - [x] 15.2 Buat `src/pages/Reports.jsx`
     - Form filter: input tanggal mulai, tanggal selesai, dropdown jenis laporan (default "Semua")
     - Validasi sisi klien: jika tanggal_mulai > tanggal_selesai, tampilkan pesan validasi dan jangan kirim request
     - Tombol "Tampilkan Laporan" → fetch dari `GET /api/laporan?tanggal_mulai=...&tanggal_selesai=...&jenis=...`
@@ -296,7 +296,7 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Jika API error: tampilkan "Gagal memuat data laporan. Silakan coba lagi."
     - _Requirements: 7.1, 7.2, 7.4, 7.6, 7.7, 7.8, 7.9_
 
-  - [ ]* 15.3 Tulis unit test dan property test untuk Laporan
+  - [-] 15.3 Tulis unit test dan property test untuk Laporan
     - Test filter tanggal inklusif: semua record hasil dalam rentang [mulai, selesai]
     - Test validasi sisi klien: tanggal_mulai > tanggal_selesai → tidak ada API call
     - Test ekspor CSV: jumlah baris sama dengan jumlah record JSON, nilai total_masuk dan total_keluar identik
@@ -310,22 +310,22 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Tag: `Feature: layora21-logistics-system, Property 10/11`
     - **Validates: Requirements 7.3, 7.5**
 
-- [ ] 16. Implementasi modul Kelola Admin
-  - [~] 16.1 Buat endpoint PHP untuk Kelola Admin
+- [x] 16. Implementasi modul Kelola Admin
+  - [x] 16.1 Buat endpoint PHP untuk Kelola Admin
     - Buat `backend/api/admin/list.php` — `GET /api/admin`: require `auth.php` + `admin_only.php`, query semua admin **tanpa field password**, kembalikan JSON
     - Buat `backend/api/admin/create.php` — `POST /api/admin`: require `admin_only.php`, validasi field wajib + panjang (username 1–50, password ≥8, nama 1–100), cek username duplikat (HTTP 409), hash password dengan bcrypt, INSERT, kembalikan HTTP 201
     - Buat `backend/api/admin/update.php` — `PUT /api/admin/{id}`: require `admin_only.php`, cek ID ada (HTTP 404), jika field password tidak kosong maka hash ulang, UPDATE, kembalikan HTTP 200
     - Buat `backend/api/admin/delete.php` — `DELETE /api/admin/{id}`: require `admin_only.php`, cek ID ada (HTTP 404), cek ID tidak sama dengan `$_SESSION['user_id']` (HTTP 403), DELETE, kembalikan HTTP 200
     - _Requirements: 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.13_
 
-  - [~] 16.2 Buat `src/pages/Admins.jsx`
+  - [x] 16.2 Buat `src/pages/Admins.jsx`
     - Hanya dapat diakses jika `user.role === 'superadmin'` (dilindungi `SuperadminRoute`)
     - Tampilkan tabel dengan kolom: username, nama, peran, tanggal dibuat
     - Form tambah/edit Admin dalam `Modal` dengan validasi panjang sisi klien
     - Konfirmasi hapus via `ConfirmDialog`
     - _Requirements: 8.1, 8.2, 8.4, 8.14_
 
-  - [ ]* 16.3 Tulis unit test untuk Kelola Admin
+  - [x] 16.3 Tulis unit test untuk Kelola Admin
     - Test akses dengan role bukan superadmin → HTTP 403
     - Test tambah admin sukses → HTTP 201, password tidak dikembalikan
     - Test tambah admin dengan username duplikat → HTTP 409
@@ -333,7 +333,7 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Test update password baru → di-hash bcrypt sebelum disimpan
     - _Requirements: 8.3, 8.6, 8.8, 8.13_
 
-  - [ ]* 16.4 Tulis property test untuk Authorization Guard
+  - [x] 16.4 Tulis property test untuk Authorization Guard
     - **Property 7: Role Authorization Guard**
     - Generator: arbitrary valid session dengan role `admin` (bukan superadmin)
     - Verifikasi: setiap request ke endpoint `/api/admin/*` mengembalikan HTTP 403
@@ -341,23 +341,23 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Tag: `Feature: layora21-logistics-system, Property 7: role authorization guard`
     - **Validates: Requirements 8.3**
 
-- [ ] 17. Implementasi keamanan dan validasi API (hardening)
-  - [~] 17.1 Verifikasi semua endpoint menggunakan prepared statements
+- [x] 17. Implementasi keamanan dan validasi API (hardening)
+  - [x] 17.1 Verifikasi semua endpoint menggunakan prepared statements
     - Review seluruh file PHP di `backend/api/` untuk memastikan tidak ada query string concatenation
     - Pastikan `PDO::ATTR_EMULATE_PREPARES => false` aktif di semua koneksi
     - _Requirements: 12.5_
 
-  - [~] 17.2 Verifikasi auth middleware dipasang di semua endpoint
+  - [x] 17.2 Verifikasi auth middleware dipasang di semua endpoint
     - Pastikan setiap file di `backend/api/` (kecuali `auth/login.php`) memiliki `require_once '../../middleware/auth.php'`
     - Test request tanpa session ke masing-masing endpoint → semua harus mengembalikan HTTP 401
     - _Requirements: 12.1, 12.2_
 
-  - [~] 17.3 Verifikasi header CORS dan Content-Type
+  - [x] 17.3 Verifikasi header CORS dan Content-Type
     - Pastikan `setCorsHeaders()` dipanggil di setiap file PHP API
     - Pastikan setiap respons memiliki `Content-Type: application/json`
     - _Requirements: 12.6, 12.7_
 
-  - [ ]* 17.4 Tulis property test untuk Authentication Guard
+  - [x] 17.4 Tulis property test untuk Authentication Guard
     - **Property 6: Authentication Guard**
     - Generator: arbitrary HTTP request ke arbitrary endpoint selain `POST /api/auth/login.php` tanpa session cookie
     - Verifikasi: semua request mengembalikan HTTP 401 dan tidak mengembalikan data bisnis
@@ -365,26 +365,26 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Tag: `Feature: layora21-logistics-system, Property 6: authentication guard`
     - **Validates: Requirements 12.1, 12.2, 9.4**
 
-- [ ] 18. Seed data, integrasi akhir, dan pengujian menyeluruh
-  - [~] 18.1 Jalankan `database/schema.sql` dan `database/seed.sql` pada MySQL XAMPP
+- [x] 18. Seed data, integrasi akhir, dan pengujian menyeluruh
+  - [x] 18.1 Jalankan `database/schema.sql` dan `database/seed.sql` pada MySQL XAMPP
     - Verifikasi semua 5 tabel terbentuk dengan constraint yang benar
     - Verifikasi data seed: 2 akun admin, 3 supplier, 5+ barang, 3+ transaksi masuk dan keluar
     - Verifikasi password hash dapat diverifikasi dengan `password_verify('password123', $hash)`
     - _Requirements: 13.1–13.8_
 
-  - [~] 18.2 Lakukan end-to-end smoke test via kode otomatis
+  - [x] 18.2 Lakukan end-to-end smoke test via kode otomatis
     - Tulis integration test PHP yang menguji full flow: login → create barang masuk → verifikasi stok bertambah → create barang keluar → verifikasi stok berkurang → delete barang keluar → verifikasi stok pulih
     - Verifikasi constraint `CHECK (stok >= 0)` di level database aktif (coba INSERT stok negatif langsung → harus gagal)
     - Verifikasi responsif layout: tidak ada elemen yang overflow pada viewport 1024px
     - _Requirements: 4.3, 4.7, 5.3, 5.8, 10.8, 13.6_
 
-  - [ ]* 18.3 Jalankan seluruh test suite dan pastikan semua lulus
+  - [-] 18.3 Jalankan seluruh test suite dan pastikan semua lulus
     - Jalankan: `cd frontend && npx vitest --run`
     - Jalankan: `cd backend && ./vendor/bin/phpunit tests/`
     - Pastikan semua property test (Properties 1–12) lulus dengan minimal 100 iterasi masing-masing
     - _Requirements: semua_
 
-- [~] 19. Checkpoint akhir — Sistem siap demo
+- [x] 19. Checkpoint akhir — Sistem siap demo
   - Pastikan semua 9 modul (Login, Dashboard, Data Barang, Barang Masuk, Barang Keluar, Monitoring Stok, Laporan, Kelola Admin, Logout) berfungsi
   - Pastikan dark mode toggle berfungsi dan preferensi tersimpan
   - Pastikan notifikasi toast muncul untuk semua operasi CRUD

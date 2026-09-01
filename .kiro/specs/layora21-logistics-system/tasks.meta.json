@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "16.4 Tulis property test untuk Authorization Guard": {
+      "status": "passed",
+      "lastRunTimestamp": 1788242964725
+    }
+  },
   "executionHistory": {
     "1. Setup struktur proyek dan konfigurasi dasar": [
       {
@@ -263,6 +268,11 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788170043045
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235681062
       }
     ],
     "6.5 Buat shared UI components: `SummaryCard.jsx`, `DataTable.jsx`, `Modal.jsx`, `Toast.jsx`, `ConfirmDialog.jsx`, `LoadingSpinner.jsx`, `EmptyState.jsx`": [
@@ -275,6 +285,11 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788170044075
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235682000
       }
     ],
     "6.6 Buat `src/utils/stockStatus.js` dan `src/utils/formatDate.js`": [
@@ -287,6 +302,11 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788170044589
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235682922
       }
     ],
     "6.7 Setup routing React Router dan ProtectedRoute di `App.jsx`": [
@@ -294,6 +314,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168746079
+      },
+      {
+        "executionId": "dadd94f5-6d6e-41df-bce0-9d198eec2e9b",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788233770925
+      },
+      {
+        "executionId": "79113d37-a8e5-4123-aa41-8e0616a51d08",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234669005
       }
     ],
     "7.1 Buat `src/pages/Login.jsx`": [
@@ -301,6 +331,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168746701
+      },
+      {
+        "executionId": "dadd94f5-6d6e-41df-bce0-9d198eec2e9b",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788233776609
+      },
+      {
+        "executionId": "79113d37-a8e5-4123-aa41-8e0616a51d08",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234674094
       }
     ],
     "8.1 Buat endpoint PHP untuk Data Barang": [
@@ -308,6 +348,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168746884
+      },
+      {
+        "executionId": "ae1cdd33-2ea8-42a8-abbc-5ffee0e7162f",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234015217
+      },
+      {
+        "executionId": "ae1cdd33-2ea8-42a8-abbc-5ffee0e7162f",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234121417
       }
     ],
     "8.2 Buat `src/pages/Items.jsx`": [
@@ -315,6 +365,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168747040
+      },
+      {
+        "executionId": "f344a2f6-0593-4267-baaf-9f3e515670a9",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234317083
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235688835
       }
     ],
     "9.1 Buat endpoint PHP untuk Supplier": [
@@ -322,6 +382,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168747145
+      },
+      {
+        "executionId": "ae1cdd33-2ea8-42a8-abbc-5ffee0e7162f",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234133612
+      },
+      {
+        "executionId": "79113d37-a8e5-4123-aa41-8e0616a51d08",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234679585
       }
     ],
     "9.2 Integrasikan komponen Kelola Supplier di frontend": [
@@ -329,6 +399,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168747300
+      },
+      {
+        "executionId": "f344a2f6-0593-4267-baaf-9f3e515670a9",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234324062
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235690205
       }
     ],
     "10.1 Buat endpoint PHP untuk Barang Masuk": [
@@ -336,6 +416,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168747491
+      },
+      {
+        "executionId": "f344a2f6-0593-4267-baaf-9f3e515670a9",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234330324
+      },
+      {
+        "executionId": "79113d37-a8e5-4123-aa41-8e0616a51d08",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234685470
       }
     ],
     "10.2 Buat `src/pages/Incoming.jsx`": [
@@ -343,6 +433,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168747737
+      },
+      {
+        "executionId": "855213ea-2704-4814-931e-b217dbe1fca7",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788234985591
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235690542
       }
     ],
     "11. Checkpoint — Modul transaksi masuk selesai": [
@@ -357,6 +457,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168748396
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235706114
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235872630
       }
     ],
     "12.2 Buat `src/pages/Outgoing.jsx`": [
@@ -364,6 +474,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168748717
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235883423
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236056138
       }
     ],
     "13.1 Buat endpoint PHP untuk Dashboard": [
@@ -371,6 +491,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168749017
+      },
+      {
+        "executionId": "855213ea-2704-4814-931e-b217dbe1fca7",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788234986159
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235692939
       }
     ],
     "13.2 Buat `src/pages/Dashboard.jsx`": [
@@ -378,6 +508,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168749256
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235706790
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235871346
       }
     ],
     "14.1 Buat endpoint PHP untuk Monitoring Stok": [
@@ -385,6 +525,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168749546
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235884358
+      },
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236055819
       }
     ],
     "14.2 Buat `src/pages/StockMonitoring.jsx`": [
@@ -392,6 +542,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168749920
+      },
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236166729
+      },
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236324206
       }
     ],
     "15.1 Buat endpoint PHP untuk Laporan": [
@@ -399,6 +559,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168750414
+      },
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236167399
+      },
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236325277
       }
     ],
     "15.2 Buat `src/pages/Reports.jsx`": [
@@ -413,6 +583,16 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788168751118
+      },
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236167867
+      },
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236326013
       }
     ],
     "16.2 Buat `src/pages/Admins.jsx`": [
@@ -483,6 +663,117 @@
         "executionId": "f9dc2695-6d17-4737-bba5-3a48ec90576a",
         "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
         "timestamp": 1788170029082
+      }
+    ],
+    "7. Implementasi halaman Login": [
+      {
+        "executionId": "79113d37-a8e5-4123-aa41-8e0616a51d08",
+        "chatSessionId": "sess_177666dd-b646-4ca5-a8e2-a3a9581c59a5",
+        "timestamp": 1788234674432
+      }
+    ],
+    "6. Implementasi React base layout, routing, dan auth context": [
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235683072
+      }
+    ],
+    "8. Implementasi modul Data Barang (backend + frontend)": [
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235689684
+      }
+    ],
+    "9. Implementasi modul Supplier (backend + frontend)": [
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235690682
+      }
+    ],
+    "10. Implementasi modul Barang Masuk (backend + frontend)": [
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235691293
+      }
+    ],
+    "13. Implementasi halaman Dashboard": [
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788235871999
+      }
+    ],
+    "12. Implementasi modul Barang Keluar (backend + frontend)": [
+      {
+        "executionId": "bd00f507-2565-400e-9033-e5584166dbce",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236056728
+      }
+    ],
+    "14. Implementasi halaman Monitoring Stok": [
+      {
+        "executionId": "53ccad44-a0bc-439d-946e-aed1c67ca1db",
+        "chatSessionId": "sess_0402063a-9108-45bf-8541-808cd8116475",
+        "timestamp": 1788236324702
+      }
+    ],
+    "15.3 Tulis unit test dan property test untuk Laporan": [
+      {
+        "executionId": "6e9bcd72-3fc8-43eb-98a8-f635433e2390",
+        "chatSessionId": "sess_18cb23c6-7613-4a41-a61e-23a7692cd5fe",
+        "timestamp": 1788238900135
+      }
+    ],
+    "16.3 Tulis unit test untuk Kelola Admin": [
+      {
+        "executionId": "6e9bcd72-3fc8-43eb-98a8-f635433e2390",
+        "chatSessionId": "sess_18cb23c6-7613-4a41-a61e-23a7692cd5fe",
+        "timestamp": 1788238901348
+      },
+      {
+        "executionId": "fdb80bdb-fa6e-4bbe-b882-70f6f8ed2e62",
+        "chatSessionId": "sess_e14742f7-08df-4b20-9f8d-cfc5a975bd6d",
+        "timestamp": 1788242863897
+      }
+    ],
+    "16.4 Tulis property test untuk Authorization Guard": [
+      {
+        "executionId": "6e9bcd72-3fc8-43eb-98a8-f635433e2390",
+        "chatSessionId": "sess_18cb23c6-7613-4a41-a61e-23a7692cd5fe",
+        "timestamp": 1788238901646
+      },
+      {
+        "executionId": "fdb80bdb-fa6e-4bbe-b882-70f6f8ed2e62",
+        "chatSessionId": "sess_e14742f7-08df-4b20-9f8d-cfc5a975bd6d",
+        "timestamp": 1788242977457
+      }
+    ],
+    "17.4 Tulis property test untuk Authentication Guard": [
+      {
+        "executionId": "6e9bcd72-3fc8-43eb-98a8-f635433e2390",
+        "chatSessionId": "sess_18cb23c6-7613-4a41-a61e-23a7692cd5fe",
+        "timestamp": 1788238902288
+      },
+      {
+        "executionId": "fdb80bdb-fa6e-4bbe-b882-70f6f8ed2e62",
+        "chatSessionId": "sess_e14742f7-08df-4b20-9f8d-cfc5a975bd6d",
+        "timestamp": 1788243030893
+      }
+    ],
+    "18.3 Jalankan seluruh test suite dan pastikan semua lulus": [
+      {
+        "executionId": "660a242f-7276-4547-af11-2b556435d529",
+        "chatSessionId": "sess_e14742f7-08df-4b20-9f8d-cfc5a975bd6d",
+        "timestamp": 1788239159503
+      },
+      {
+        "executionId": "660a242f-7276-4547-af11-2b556435d529",
+        "chatSessionId": "sess_e14742f7-08df-4b20-9f8d-cfc5a975bd6d",
+        "timestamp": 1788239166869
       }
     ]
   }
