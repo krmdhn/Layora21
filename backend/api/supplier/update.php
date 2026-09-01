@@ -3,11 +3,11 @@
 // Requirements: 11.4, 11.5, 12.1, 12.5, 12.6, 12.7
 // Usage: PUT /api/supplier/update.php?id={id_supplier}
 
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/validation.php';
-require_once __DIR__ . '/../../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/validation.php';
+require_once __DIR__ . '/../../helpers/security.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');
@@ -22,7 +22,8 @@ if ($idSupplier <= 0) {
     jsonError('Parameter id tidak valid.', 400);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 // Validate required field: nama_supplier
 $error = requireFields(['nama_supplier'], $data);

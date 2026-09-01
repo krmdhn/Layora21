@@ -3,10 +3,10 @@
 // Requirements: 4.1, 4.2, 12.1, 12.5, 12.6, 12.7
 // Usage: GET /api/barang-masuk/list.php
 
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/security.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');

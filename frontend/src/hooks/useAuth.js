@@ -18,7 +18,18 @@ export function useAuth() {
           credentials: 'include',
         });
         if (response.ok) {
-          const result = await response.json();
+          const contentType = response.headers.get('Content-Type') || '';
+          if (!contentType.includes('application/json')) {
+            setUser(null);
+            return;
+          }
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            setUser(null);
+            return;
+          }
           if (result.success && result.data) {
             setUser(result.data);
           } else {
@@ -37,16 +48,38 @@ export function useAuth() {
   }, []);
 
   const login = useCallback(async (credentials) => {
-    const response = await fetch('/api/auth/login.php', {
-      method: 'POST',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(credentials),
-    });
-    const result = await response.json();
+    let response;
+    try {
+      response = await fetch('/api/auth/login.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+    } catch {
+      throw new Error('Tidak dapat terhubung ke server. Periksa koneksi Anda.');
+    }
+
+    // Guard: only parse JSON when server actually returns JSON
+    const contentType = response.headers.get('Content-Type') || '';
+    let result;
+    if (contentType.includes('application/json')) {
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error('Respons server tidak valid. Coba lagi.');
+      }
+    } else {
+      // Non-JSON body (PHP error page, HTML 404, etc.)
+      const body = await response.text().catch(() => '');
+      console.error('Login: non-JSON response', response.status, body.slice(0, 300));
+      throw new Error(`Server error (${response.status}). Coba lagi.`);
+    }
+
     if (!response.ok || !result.success) {
       throw new Error(result.message || 'Login gagal.');
     }
+
     const userData = {
       id:       result.data.id_admin,
       username: result.data.username,

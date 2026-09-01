@@ -2,10 +2,10 @@
 // backend/api/dashboard/chart.php
 // Requirements: 2.5
 
-require_once __DIR__ . '/../../../helpers/security.php';
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');
@@ -53,8 +53,8 @@ $chartData = [];
 foreach ($dates as $date) {
     $chartData[] = [
         'tanggal' => $date,
-        'masuk'   => $masukByDate[$date] ?? 0,
-        'keluar'  => $keluarByDate[$date] ?? 0,
+        'masuk'   => isset($masukByDate[$date]) ? $masukByDate[$date] : 0,
+        'keluar'  => isset($keluarByDate[$date]) ? $keluarByDate[$date] : 0,
     ];
 }
 

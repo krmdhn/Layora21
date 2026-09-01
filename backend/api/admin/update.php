@@ -2,12 +2,12 @@
 // backend/api/admin/update.php
 // Requirements: 8.9, 8.10, 8.11
 
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../middleware/admin_only.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/validation.php';
-require_once __DIR__ . '/../../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../middleware/admin_only.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/validation.php';
+require_once __DIR__ . '/../../helpers/security.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');
@@ -22,7 +22,8 @@ if ($id <= 0) {
     jsonError('ID tidak valid.', 400);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 $nama = isset($data['nama']) ? sanitizeInput((string) $data['nama']) : null;
 $role = isset($data['role']) ? sanitizeInput((string) $data['role']) : null;

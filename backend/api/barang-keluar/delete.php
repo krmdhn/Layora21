@@ -3,10 +3,10 @@
 // Requirements: 5.8, 5.9
 // Property 4 — Delete Keluar Reversal: after deletion stok = stok + jumlah
 
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/security.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');

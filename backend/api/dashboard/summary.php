@@ -2,10 +2,10 @@
 // backend/api/dashboard/summary.php
 // Requirements: 2.2, 2.5
 
-require_once __DIR__ . '/../../../helpers/security.php';
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');

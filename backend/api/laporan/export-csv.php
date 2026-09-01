@@ -3,11 +3,11 @@
 // Requirements: 7.5
 // CSV rows match JSON summary rows exactly
 
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/security.php';
-require_once __DIR__ . '/../../../helpers/csv.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/security.php';
+require_once __DIR__ . '/../../helpers/csv.php';
 
 setCorsHeaders();
 
@@ -59,7 +59,7 @@ $rows = [];
 foreach ($masukRows as $row) {
     $idBarang    = (int) $row['id_barang'];
     $totalMasuk  = (int) $row['total_masuk'];
-    $totalKeluar = $keluarMap[$idBarang] ?? 0;
+    $totalKeluar = isset($keluarMap[$idBarang]) ? $keluarMap[$idBarang] : 0;
 
     if ($jenis === 'masuk' && $totalMasuk === 0) continue;
     if ($jenis === 'keluar' && $totalKeluar === 0) continue;

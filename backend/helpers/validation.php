@@ -10,7 +10,7 @@
  * @param array $data   Input data array (e.g. parsed JSON body)
  * @return string|null  Null if all fields valid, or the name of the first missing/empty field
  */
-function requireFields(array $fields, array $data): ?string {
+function requireFields(array $fields, array $data) {
     foreach ($fields as $field) {
         if (!isset($data[$field]) || $data[$field] === '' || $data[$field] === null) {
             return $field;
@@ -27,7 +27,7 @@ function requireFields(array $fields, array $data): ?string {
  * @param string $fieldName Human-readable field name for error messages
  * @return string|null      Null if valid, error message string if invalid
  */
-function validateLength(string $value, int $max, string $fieldName): ?string {
+function validateLength($value, $max, $fieldName) {
     if (mb_strlen($value) > $max) {
         return "Field '$fieldName' tidak boleh melebihi $max karakter.";
     }
@@ -43,7 +43,7 @@ function validateLength(string $value, int $max, string $fieldName): ?string {
  * @param string $fieldName Human-readable field name for error messages
  * @return string|null      Null if valid, error message string if invalid
  */
-function validateInt(mixed $value, int $min, int $max, string $fieldName): ?string {
+function validateInt($value, $min, $max, $fieldName) {
     if (!is_numeric($value)) {
         return "Field '$fieldName' harus berupa angka.";
     }
