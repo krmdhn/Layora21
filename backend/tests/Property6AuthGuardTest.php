@@ -67,7 +67,7 @@ class Property6AuthGuardTest extends TestCase
             new RecursiveDirectoryIterator($baseDir)
         );
 
-        $skipped    = ['login.php']; // login doesn't need auth
+        $skipped    = ['login.php', 'check.php']; // login and check handle their own session
         $checkedCount = 0;
 
         foreach ($apiFiles as $file) {

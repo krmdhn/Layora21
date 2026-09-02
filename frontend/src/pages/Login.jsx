@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 
 /**
- * Halaman Login — Layora21
+ * Halaman Login — Pertiwi Jaya
  * Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.7, 1.8, 1.9
  *
  * - Form terpusat dengan field username dan password
@@ -135,7 +135,11 @@ export default function Login() {
           {/* Branding — Requirement 10.2 */}
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-indigo-600 dark:text-indigo-400 tracking-tight">
+<<<<<<< HEAD
               Layora21
+=======
+              Pertiwi Jaya
+>>>>>>> b1de245ef3cc21f2e9a784849e545437f6e889e7
             </h1>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 tracking-wide">
               Tim Logistik & Gudang

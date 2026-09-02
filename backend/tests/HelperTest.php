@@ -183,7 +183,7 @@ function simulateLogin(string $inputUsername, string $inputPassword, array $admi
 // TEST CLASSES
 // ════════════════════════════════════════════════════════════
 
-class ValidationHelperTest extends TestCase
+class ValidationHelperInHelperTest extends TestCase
 {
     // ── requireFields ───────────────────────────────────────
 
@@ -264,7 +264,7 @@ class ValidationHelperTest extends TestCase
  * Feature: layora21-logistics-system, Property 1: stock after incoming = s + n
  * Validates: Requirements 4.3, 12.8
  */
-class Property1StockMasukTest extends TestCase
+class Property1StockMasukInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -325,7 +325,7 @@ class Property1StockMasukTest extends TestCase
  * Feature: layora21-logistics-system, Property 2: outgoing respects stock
  * Validates: Requirements 5.3, 5.4, 12.8
  */
-class Property2StockKeluarTest extends TestCase
+class Property2StockKeluarInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -382,7 +382,7 @@ class Property2StockKeluarTest extends TestCase
  * Feature: layora21-logistics-system, Property 3: delete masuk reverses stock
  * Validates: Requirements 4.7, 4.8
  */
-class Property3DeleteMasukTest extends TestCase
+class Property3DeleteMasukInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -445,7 +445,7 @@ class Property3DeleteMasukTest extends TestCase
  * Feature: layora21-logistics-system, Property 4: delete keluar reverses stock
  * Validates: Requirements 5.8
  */
-class Property4DeleteKeluarTest extends TestCase
+class Property4DeleteKeluarInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -485,7 +485,7 @@ class Property4DeleteKeluarTest extends TestCase
  * Feature: layora21-logistics-system, Property 5: stock consistency invariant
  * Validates: Requirements 4.3, 4.7, 5.3, 5.8
  */
-class Property5StockConsistencyTest extends TestCase
+class Property5StockConsistencyInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -554,7 +554,7 @@ class Property5StockConsistencyTest extends TestCase
  * Feature: layora21-logistics-system, Property 6: authentication guard
  * Validates: Requirements 12.1, 12.2, 9.4
  */
-class Property6AuthGuardTest extends TestCase
+class Property6AuthGuardInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -595,7 +595,7 @@ class Property6AuthGuardTest extends TestCase
  * Feature: layora21-logistics-system, Property 7: role authorization guard
  * Validates: Requirements 8.3
  */
-class Property7RoleAuthGuardTest extends TestCase
+class Property7RoleAuthGuardInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -637,7 +637,7 @@ class Property7RoleAuthGuardTest extends TestCase
  * Feature: layora21-logistics-system, Property 8: unique item code constraint
  * Validates: Requirements 3.4
  */
-class Property8UniqueKodeBarangTest extends TestCase
+class Property8UniqueKodeBarangInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -688,7 +688,7 @@ class Property8UniqueKodeBarangTest extends TestCase
  * Feature: layora21-logistics-system, Property 9: stock status is exhaustive
  * Validates: Requirements 6.4
  */
-class Property9StockStatusTest extends TestCase
+class Property9StockStatusInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -761,7 +761,7 @@ class Property9StockStatusTest extends TestCase
  * Feature: layora21-logistics-system, Property 10: report filter inclusive
  * Validates: Requirements 7.3
  */
-class Property10ReportDateRangeTest extends TestCase
+class Property10ReportDateRangeInHelperTest extends TestCase
 {
     /**
      * @group property
@@ -850,7 +850,7 @@ class Property10ReportDateRangeTest extends TestCase
  * Feature: layora21-logistics-system, Property 11: CSV round-trip data integrity
  * Validates: Requirements 7.5
  */
-class Property11CsvRoundTripTest extends TestCase
+class Property11CsvRoundTripHelperTest extends TestCase
 {
     /**
      * @group property
@@ -947,7 +947,7 @@ class Property11CsvRoundTripTest extends TestCase
  * Feature: layora21-logistics-system, Property 12: invalid credentials rejected
  * Validates: Requirements 1.4
  */
-class Property12InvalidCredentialsTest extends TestCase
+class Property12InvalidCredentialsInHelperTest extends TestCase
 {
     private array $adminTable = [];
 
@@ -1105,7 +1105,7 @@ class FileStructureTest extends TestCase
             new RecursiveDirectoryIterator($apiDir)
         );
 
-        $skipped = ['login.php']; // login doesn't need auth
+        $skipped = ['login.php', 'check.php']; // login and check do their own session handling
 
         foreach ($apiFiles as $file) {
             if ($file->getExtension() !== 'php') {

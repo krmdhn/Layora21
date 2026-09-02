@@ -296,7 +296,7 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Jika API error: tampilkan "Gagal memuat data laporan. Silakan coba lagi."
     - _Requirements: 7.1, 7.2, 7.4, 7.6, 7.7, 7.8, 7.9_
 
-  - [-] 15.3 Tulis unit test dan property test untuk Laporan
+  - [x] 15.3 Tulis unit test dan property test untuk Laporan
     - Test filter tanggal inklusif: semua record hasil dalam rentang [mulai, selesai]
     - Test validasi sisi klien: tanggal_mulai > tanggal_selesai → tidak ada API call
     - Test ekspor CSV: jumlah baris sama dengan jumlah record JSON, nilai total_masuk dan total_keluar identik
@@ -378,7 +378,7 @@ Stack: **React.js (Vite) + PHP Native + MySQL (XAMPP)**
     - Verifikasi responsif layout: tidak ada elemen yang overflow pada viewport 1024px
     - _Requirements: 4.3, 4.7, 5.3, 5.8, 10.8, 13.6_
 
-  - [-] 18.3 Jalankan seluruh test suite dan pastikan semua lulus
+  - [x] 18.3 Jalankan seluruh test suite dan pastikan semua lulus
     - Jalankan: `cd frontend && npx vitest --run`
     - Jalankan: `cd backend && ./vendor/bin/phpunit tests/`
     - Pastikan semua property test (Properties 1–12) lulus dengan minimal 100 iterasi masing-masing

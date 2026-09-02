@@ -2,6 +2,15 @@
 // backend/api/auth/login.php
 // Requirements: 1.2, 1.3, 1.4, 1.6, 1.8, 1.9
 
+<<<<<<< HEAD
+=======
+// Suppress PHP errors from leaking into JSON output
+ini_set('display_errors', '0');
+ini_set('display_startup_errors', '0');
+error_reporting(E_ALL);
+ini_set('log_errors', '1');
+
+>>>>>>> b1de245ef3cc21f2e9a784849e545437f6e889e7
 require_once __DIR__ . '/../../helpers/security.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
@@ -19,10 +28,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonError('Method tidak diizinkan.', 405);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$rawInput = file_get_contents('php://input');
+$decoded  = json_decode($rawInput, true);
+$data     = is_array($decoded) ? $decoded : array();
 
 // Validate required fields
-$error = requireFields(['username', 'password'], $data);
+$error = requireFields(array('username', 'password'), $data);
 if ($error) {
     jsonError("Username dan password wajib diisi.", 400);
 }
@@ -43,12 +54,12 @@ checkLoginRateLimit();
 // Query database
 $pdo = getDB();
 $stmt = $pdo->prepare('SELECT id_admin, username, password, nama, role FROM admin WHERE username = ? LIMIT 1');
-$stmt->execute([$username]);
+$stmt->execute(array($username));
 $admin = $stmt->fetch();
 
 if (!$admin || !password_verify($password, $admin['password'])) {
     // Increment failed attempts
-    $_SESSION['login_attempts'] = ($_SESSION['login_attempts'] ?? 0) + 1;
+    $_SESSION['login_attempts'] = (isset($_SESSION['login_attempts']) ? $_SESSION['login_attempts'] : 0) + 1;
 
     if ($_SESSION['login_attempts'] >= 3) {
         $_SESSION['login_lockout_until'] = time() + (15 * 60); // 15 minutes
@@ -66,9 +77,16 @@ $_SESSION['username']            = $admin['username'];
 $_SESSION['nama']                = $admin['nama'];
 $_SESSION['role']                = $admin['role'];
 
+<<<<<<< HEAD
 jsonSuccess([
+=======
+// Set session lifetime to 8 hours
+ini_set('session.gc_maxlifetime', 8 * 3600);
+
+jsonSuccess(array(
+>>>>>>> b1de245ef3cc21f2e9a784849e545437f6e889e7
     'id_admin' => $admin['id_admin'],
     'username' => $admin['username'],
     'nama'     => $admin['nama'],
     'role'     => $admin['role'],
-], 'Login berhasil.', 200);
+), 'Login berhasil.', 200);

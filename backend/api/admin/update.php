@@ -22,7 +22,8 @@ if ($id <= 0) {
     jsonError('ID tidak valid.', 400);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 $nama = isset($data['nama']) ? sanitizeInput((string) $data['nama']) : null;
 $role = isset($data['role']) ? sanitizeInput((string) $data['role']) : null;

@@ -22,7 +22,8 @@ if ($idSupplier <= 0) {
     jsonError('Parameter id tidak valid.', 400);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 // Validate required field: nama_supplier
 $error = requireFields(['nama_supplier'], $data);

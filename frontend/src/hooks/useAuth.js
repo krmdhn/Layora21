@@ -17,6 +17,7 @@ export function useAuth() {
           method: 'GET',
           credentials: 'include',
         });
+<<<<<<< HEAD
 
         if (!response.ok) {
           setUser(null);
@@ -38,6 +39,26 @@ export function useAuth() {
 
         if (result.success && result.data) {
           setUser(result.data);
+=======
+        if (response.ok) {
+          const contentType = response.headers.get('Content-Type') || '';
+          if (!contentType.includes('application/json')) {
+            setUser(null);
+            return;
+          }
+          let result;
+          try {
+            result = await response.json();
+          } catch {
+            setUser(null);
+            return;
+          }
+          if (result.success && result.data) {
+            setUser(result.data);
+          } else {
+            setUser(null);
+          }
+>>>>>>> b1de245ef3cc21f2e9a784849e545437f6e889e7
         } else {
           setUser(null);
         }
@@ -51,6 +72,7 @@ export function useAuth() {
   }, []);
 
   const login = useCallback(async (credentials) => {
+<<<<<<< HEAD
     const response = await fetch('/api/auth/login.php', {
       method: 'POST',
       credentials: 'include',
@@ -69,6 +91,34 @@ export function useAuth() {
       result = JSON.parse(text);
     } catch {
       throw new Error('Respons dari server bukan JSON. Cek apakah backend PHP sedang berjalan.');
+=======
+    let response;
+    try {
+      response = await fetch('/api/auth/login.php', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(credentials),
+      });
+    } catch {
+      throw new Error('Tidak dapat terhubung ke server. Periksa koneksi Anda.');
+    }
+
+    // Guard: only parse JSON when server actually returns JSON
+    const contentType = response.headers.get('Content-Type') || '';
+    let result;
+    if (contentType.includes('application/json')) {
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error('Respons server tidak valid. Coba lagi.');
+      }
+    } else {
+      // Non-JSON body (PHP error page, HTML 404, etc.)
+      const body = await response.text().catch(() => '');
+      console.error('Login: non-JSON response', response.status, body.slice(0, 300));
+      throw new Error(`Server error (${response.status}). Coba lagi.`);
+>>>>>>> b1de245ef3cc21f2e9a784849e545437f6e889e7
     }
 
     if (!response.ok || !result.success) {

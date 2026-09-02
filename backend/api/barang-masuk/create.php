@@ -17,7 +17,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonError('Method tidak diizinkan.', 405);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 // Validate required fields (Requirement 4.5)
 $error = requireFields(['tanggal', 'id_barang', 'id_supplier', 'jumlah'], $data);

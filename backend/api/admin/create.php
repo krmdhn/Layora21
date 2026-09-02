@@ -3,7 +3,11 @@
 // Requirements: 8.6, 8.7, 8.8
 
 require_once __DIR__ . '/../../middleware/auth.php';
+<<<<<<< HEAD
 require_once __DIR__ . '/../../.middleware/admin_only.php';
+=======
+require_once __DIR__ . '/../../middleware/admin_only.php';
+>>>>>>> b1de245ef3cc21f2e9a784849e545437f6e889e7
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../helpers/response.php';
 require_once __DIR__ . '/../../helpers/validation.php';
@@ -16,7 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     jsonError('Method tidak diizinkan.', 405);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 // Validate required fields
 $error = requireFields(['username', 'password', 'nama', 'role'], $data);

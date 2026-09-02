@@ -22,7 +22,8 @@ if ($idBarang <= 0) {
     jsonError('Parameter id tidak valid.', 400);
 }
 
-$data = json_decode(file_get_contents('php://input'), true) ?? [];
+$decoded = json_decode(file_get_contents('php://input'), true);
+$data = is_array($decoded) ? $decoded : array();
 
 // Validate required fields for update
 $error = requireFields(['kode_barang', 'nama_barang', 'satuan', 'id_supplier'], $data);

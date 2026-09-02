@@ -66,7 +66,7 @@ $summary = [];
 foreach ($masukRows as $row) {
     $idBarang    = (int) $row['id_barang'];
     $totalMasuk  = (int) $row['total_masuk'];
-    $totalKeluar = $keluarMap[$idBarang] ?? 0;
+    $totalKeluar = isset($keluarMap[$idBarang]) ? $keluarMap[$idBarang] : 0;
 
     // Filter by jenis
     if ($jenis === 'masuk' && $totalMasuk === 0) continue;

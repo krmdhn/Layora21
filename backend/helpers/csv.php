@@ -12,7 +12,7 @@
  * @param array $headers Column header names (first row of CSV)
  * @param array $rows    Array of associative or indexed arrays representing data rows
  */
-function generateCsv(array $headers, array $rows): void {
+function generateCsv(array $headers, array $rows) {
     $filename = 'laporan-logistik-' . date('Y-m-d') . '.csv';
 
     // Set download headers

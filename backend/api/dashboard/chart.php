@@ -53,8 +53,8 @@ $chartData = [];
 foreach ($dates as $date) {
     $chartData[] = [
         'tanggal' => $date,
-        'masuk'   => $masukByDate[$date] ?? 0,
-        'keluar'  => $keluarByDate[$date] ?? 0,
+        'masuk'   => isset($masukByDate[$date]) ? $masukByDate[$date] : 0,
+        'keluar'  => isset($keluarByDate[$date]) ? $keluarByDate[$date] : 0,
     ];
 }
 

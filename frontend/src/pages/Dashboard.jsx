@@ -79,25 +79,21 @@ export default function Dashboard() {
     {
       title: 'Total Jenis Barang',
       value: summary ? summary.total_sku : '-',
-      icon: '📦',
       color: 'indigo',
     },
     {
       title: 'Masuk Hari Ini',
       value: summary ? summary.masuk_hari_ini : '-',
-      icon: '📥',
       color: 'green',
     },
     {
       title: 'Keluar Hari Ini',
       value: summary ? summary.keluar_hari_ini : '-',
-      icon: '📤',
       color: 'blue',
     },
     {
       title: 'Stok Menipis (< 10)',
       value: summary ? summary.stok_menipis : '-',
-      icon: '⚠️',
       color: 'red',
     },
   ];
