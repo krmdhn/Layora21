@@ -11,19 +11,19 @@ USE layora21;
 -- =============================================================
 -- ADMIN ACCOUNTS
 -- Password: password123 (bcrypt cost 10)
--- Hash: $2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B83LqW.
+-- Hash: $2y$10$1iW6jRtO2vvf1vvvwI1JyODUjCPPLgVdjnKLNVLQX0S5b5wexgZ3i
 -- =============================================================
 
 INSERT IGNORE INTO admin (username, password, nama, role) VALUES
 (
     'admin',
-    '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B83LqW.',
+    '$2y$10$1iW6jRtO2vvf1vvvwI1JyODUjCPPLgVdjnKLNVLQX0S5b5wexgZ3i',
     'Administrator Utama',
     'superadmin'
 ),
 (
     'karyawan',
-    '$2y$10$TKh8H1.PfQx37YgCzwiKb.KjNyWgaHb9cbcoQgdIVFlYg7B83LqW.',
+    '$2y$10$1iW6jRtO2vvf1vvvwI1JyODUjCPPLgVdjnKLNVLQX0S5b5wexgZ3i',
     'Staff Gudang',
     'admin'
 );

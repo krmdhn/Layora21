@@ -4,11 +4,11 @@
 // Usage: POST /api/barang-masuk/create.php
 // Property 1 — Stock Non-Negativity (Barang Masuk): after atomic transaction, stok = s + n
 
-require_once __DIR__ . '/../../../middleware/auth.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/validation.php';
-require_once __DIR__ . '/../../../helpers/security.php';
+require_once __DIR__ . '/../../middleware/auth.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/validation.php';
+require_once __DIR__ . '/../../helpers/security.php';
 
 setCorsHeaders();
 header('Content-Type: application/json; charset=UTF-8');

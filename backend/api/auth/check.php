@@ -3,8 +3,8 @@
 // Lightweight endpoint to verify active session and return user data.
 // Requirements: 1.1, 1.7
 
-require_once __DIR__ . '/../../../helpers/security.php';
-require_once __DIR__ . '/../../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/security.php';
+require_once __DIR__ . '/../../helpers/response.php';
 
 setCorsHeaders();
 session_start();

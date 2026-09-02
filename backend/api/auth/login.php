@@ -2,12 +2,17 @@
 // backend/api/auth/login.php
 // Requirements: 1.2, 1.3, 1.4, 1.6, 1.8, 1.9
 
-require_once __DIR__ . '/../../../helpers/security.php';
-require_once __DIR__ . '/../../../config/database.php';
-require_once __DIR__ . '/../../../helpers/response.php';
-require_once __DIR__ . '/../../../helpers/validation.php';
+require_once __DIR__ . '/../../helpers/security.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../helpers/response.php';
+require_once __DIR__ . '/../../helpers/validation.php';
 
 setCorsHeaders();
+
+// Session lifetime must be configured before session_start() to avoid warnings
+// that would corrupt the JSON response.
+ini_set('session.gc_maxlifetime', 8 * 3600);
+
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -60,9 +65,6 @@ $_SESSION['user_id']             = $admin['id_admin'];
 $_SESSION['username']            = $admin['username'];
 $_SESSION['nama']                = $admin['nama'];
 $_SESSION['role']                = $admin['role'];
-
-// Set session lifetime to 8 hours
-ini_set('session.gc_maxlifetime', 8 * 3600);
 
 jsonSuccess([
     'id_admin' => $admin['id_admin'],

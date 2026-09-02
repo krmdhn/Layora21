@@ -17,13 +17,27 @@ export function useAuth() {
           method: 'GET',
           credentials: 'include',
         });
-        if (response.ok) {
-          const result = await response.json();
-          if (result.success && result.data) {
-            setUser(result.data);
-          } else {
-            setUser(null);
-          }
+
+        if (!response.ok) {
+          setUser(null);
+          return;
+        }
+
+        const text = await response.text();
+        if (!text) {
+          setUser(null);
+          return;
+        }
+
+        let result;
+        try {
+          result = JSON.parse(text);
+        } catch {
+          throw new Error('Respons API tidak valid. Pastikan server backend aktif.');
+        }
+
+        if (result.success && result.data) {
+          setUser(result.data);
         } else {
           setUser(null);
         }
@@ -43,10 +57,24 @@ export function useAuth() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(credentials),
     });
-    const result = await response.json();
+
+    const text = await response.text();
+    let result;
+
+    if (!text) {
+      throw new Error('Server backend tidak mengembalikan respons JSON. Pastikan PHP dan database sudah aktif.');
+    }
+
+    try {
+      result = JSON.parse(text);
+    } catch {
+      throw new Error('Respons dari server bukan JSON. Cek apakah backend PHP sedang berjalan.');
+    }
+
     if (!response.ok || !result.success) {
       throw new Error(result.message || 'Login gagal.');
     }
+
     const userData = {
       id:       result.data.id_admin,
       username: result.data.username,

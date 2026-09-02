@@ -33,11 +33,21 @@ async function request(url, options = {}) {
     throw new Error('Sesi tidak valid atau telah berakhir.');
   }
 
-  // Parse JSON response
+  // Parse JSON response safely
   let result;
   const contentType = response.headers.get('Content-Type') || '';
+
   if (contentType.includes('application/json')) {
-    result = await response.json();
+    const rawText = await response.text();
+    if (!rawText) {
+      throw new Error('Respons API kosong. Pastikan backend PHP aktif dan mengembalikan JSON.');
+    }
+
+    try {
+      result = JSON.parse(rawText);
+    } catch {
+      throw new Error('Respons server bukan JSON. Cek apakah endpoint PHP berjalan dengan benar.');
+    }
   } else {
     // For non-JSON responses (e.g. CSV download), return response directly
     return response;
